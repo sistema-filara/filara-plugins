@@ -1,0 +1,16 @@
+O Claude virou fábrica de aplicativo 🤯
+
+A Anthropic lançou uma novidade: agora tu pede uma ferramenta pro Claude e instala ela no computador como um programa de verdade, com ícone e janela própria. Sem escrever uma linha de código.
+
+Dá pra fazer um cronômetro, um lembrete, uma calculadora de preço, uma lista de tarefas do time... o que a tua empresa precisar.
+
+Como funciona:
+1. Pede o programa pro Claude
+2. Abre o menu do que ele criou
+3. Clica em "Install as app"
+
+Ainda é beta. Funciona no Claude pra Mac e Windows (não no site nem no celular), em todos os planos, até no gratuito. E a Anthropic não revisa esses apps, então cuidado com o acesso que tu libera.
+
+Qual programa tu criaria pra tua empresa? Me conta aqui nos comentários 👇
+
+#claude #inteligenciaartificial #ia #automacao #produtividade #empreendedorismo #anthropic

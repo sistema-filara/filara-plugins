@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Telas ilustrativas (não são prints) pro Reels "O Claude virou fábrica de aplicativo", modelo 1B (adesivo sobre o rosto em tela cheia). Cada .tela vira PNG 1944x1120 (zoom 2). Números e nomes fictícios. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#FAF9F5;--line:#E8E4DA;--ink:#1F1E1D;--mut:#7A766D;--lil:#8b5cf6;--lil2:#EFE9FE;--lilink:#6d28d9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Inter,Arial,sans-serif;zoom:2;padding:20px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.tela{width:972px;height:560px;border-radius:22px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.chrome{height:48px;background:#EDEAE2;display:flex;align-items:center;gap:9px;padding:0 18px;border-bottom:1px solid var(--line);flex:none}
+.chrome i{width:14px;height:14px;border-radius:50%;display:block}
+.chrome i:nth-child(1){background:#f87171}.chrome i:nth-child(2){background:#fbbf24}.chrome i:nth-child(3){background:#4ade80}
+.chrome span{margin-left:12px;font-size:20px;font-weight:700;color:#4a4568}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 40px}
+.big{font-size:150px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.btn{background:var(--lil);color:#fff;font-weight:800;font-size:30px;padding:14px 40px;border-radius:16px}
+.h{font-family:'Instrument Serif',Georgia,serif;font-size:62px;line-height:1.05;text-align:center}
+.h em{color:var(--lilink)}
+.row{display:flex;gap:26px;justify-content:center}
+.app{width:240px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:26px;font-weight:800}
+.ico{width:150px;height:150px;border-radius:36px;display:flex;align-items:center;justify-content:center;font-size:78px;box-shadow:0 10px 26px rgba(60,30,120,.18)}
+.calc{width:100%;display:flex;flex-direction:column;gap:14px;font-size:32px}
+.calc div{display:flex;justify-content:space-between}
+.calc hr{border:0;height:3px;background:var(--line)}
+.calc .tot{font-size:52px;font-weight:900}
+.calc .tot b{color:var(--lil)}
+.menu{width:560px;background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.12);padding:12px;display:flex;flex-direction:column;gap:4px;font-size:30px}
+.menu div{padding:14px 20px;border-radius:12px;color:#4a4568;font-weight:600}
+.menu .on{background:var(--lil);color:#fff;font-weight:800;display:flex;justify-content:space-between}
+.alert{display:flex;gap:28px;align-items:center}
+.alert .tri{width:150px;height:150px;border-radius:40px;background:#FEF3C7;color:#b45309;font-size:96px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.alert p{font-size:46px;font-weight:800;line-height:1.15}
+.alert small{display:block;font-size:30px;font-weight:600;color:var(--mut);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.chips span{font-size:36px;font-weight:800;padding:16px 28px;border-radius:18px;background:#fff;border:3px solid var(--line)}
+.chips span.l{background:var(--lil);color:#fff;border-color:var(--lil)}
+.note{position:absolute;right:16px;bottom:10px;font-size:15px;color:#b8b3a8;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- t1: o programa pronto, com ícone e janela -->
+<div class="tela" id="t1">
+  <div class="chrome"><i></i><i></i><i></i><span>Cronômetro</span></div>
+  <div class="body"><div class="big">25:00</div><div class="btn">Começar</div></div>
+  <div class="note">ilustração</div>
+</div>
+
+<!-- t2: exemplos da própria Anthropic -->
+<div class="tela" id="t2">
+  <div class="body">
+    <div class="row">
+      <div class="app"><div class="ico" style="background:#EFE9FE">⏱</div>Cronômetro</div>
+      <div class="app"><div class="ico" style="background:#DCFCE7">🧘</div>Lembrete de alongamento</div>
+      <div class="app"><div class="ico" style="background:#FEF3C7">🖼</div>Renomeia fotos</div>
+    </div>
+  </div>
+  <div class="note">ilustração</div>
+</div>
+
+<!-- t3: na tua empresa -->
+<div class="tela" id="t3">
+  <div class="chrome"><i></i><i></i><i></i><span>Calculadora de preço</span></div>
+  <div class="body">
+    <div class="calc">
+      <div><span>Serviço</span><b>Instalação</b></div>
+      <div><span>Horas</span><b>6</b></div>
+      <div><span>Valor por hora</span><b>R$ 120</b></div>
+      <hr>
+      <div class="tot"><span>Total</span><b>R$ 720</b></div>
+    </div>
+  </div>
+  <div class="note">ilustração · números de exemplo</div>
+</div>
+
+<!-- t4: é simples, menu e instalar -->
+<div class="tela" id="t4">
+  <div class="body">
+    <div class="menu">
+      <div>Copiar</div>
+      <div>Baixar</div>
+      <div class="on"><span>Install as app</span><span>↓</span></div>
+      <div>Compartilhar</div>
+    </div>
+  </div>
+  <div class="note">ilustração</div>
+</div>
+
+<!-- t5: aviso -->
+<div class="tela" id="t5">
+  <div class="body">
+    <div class="alert"><div class="tri">!</div><p>A Anthropic não revisa os apps<small>Escolhe com cuidado o acesso que tu liberas</small></p></div>
+  </div>
+  <div class="note">ilustração</div>
+</div>
+
+<!-- t6: ainda é teste -->
+<div class="tela" id="t6">
+  <div class="body">
+    <div class="h">Ainda é <em>beta</em></div>
+    <div class="chips"><span class="l">Mac e Windows</span><span>Todos os planos</span><span>até o Free</span></div>
+  </div>
+  <div class="note">ilustração</div>
+</div>
+
+</body>
+</html>

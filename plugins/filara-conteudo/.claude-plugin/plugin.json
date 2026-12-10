@@ -1,0 +1,7 @@
+{
+  "name": "filara-conteudo",
+  "version": "0.1.0",
+  "description": "Fluxo de conteúdo do Tiesco para o time de mídia da Filara: Reels com o clone, voz clonada (ElevenLabs), cortes de vídeo gravado, Painel de Vídeo, carrossel vivo e story do blog. Renderiza no computador de quem usa.",
+  "author": { "name": "Filara" },
+  "keywords": ["conteudo", "reels", "video", "instagram"]
+}

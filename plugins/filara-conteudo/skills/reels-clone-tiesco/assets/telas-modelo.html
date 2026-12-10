@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Telas ilustrativas (não são prints) para os cartões do Reels Claude Meetings. Cada .tela vira PNG 1944x1120 (zoom 2). Nomes fictícios. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--meet:#202124;--tile:#3c4043;--bg:#FAF9F5;--line:#E8E4DA;--ink:#1F1E1D;--mut:#7A766D;--or:#D97757;--lil:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Inter,Arial,sans-serif;zoom:2;padding:20px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.tela{width:972px;height:560px;border-radius:18px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+/* Meet */
+.m{background:var(--meet);color:#fff}
+.mtop{height:40px;display:flex;align-items:center;padding:0 18px;font-size:14px;color:#e8eaed;gap:10px}
+.mtop .dot{width:9px;height:9px;border-radius:50%;background:#ea4335}
+.mbody{flex:1;display:flex;gap:12px;padding:0 14px 0}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.t{background:var(--tile);border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center}
+.t span{position:absolute;left:12px;bottom:9px;font-size:14px;font-weight:600}
+.av{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px;color:#fff}
+.t.cl{background:#F4EFE6;box-shadow:inset 0 0 0 4px var(--lil)}
+.t.cl span{color:#1f1e1d}
+.t.cl .av{background:var(--or);font-size:44px}
+.wave{position:absolute;right:12px;top:10px;display:flex;gap:3px;align-items:end;height:18px}
+.wave i{width:4px;background:var(--lil);border-radius:2px;display:block}
+.mbar{height:62px;display:flex;align-items:center;justify-content:center;gap:12px}
+.mbar b{width:42px;height:42px;border-radius:50%;background:#3c4043;display:block}
+.mbar b.r{background:#ea4335;width:58px;border-radius:21px}
+.side{width:300px;background:#fff;color:#202124;border-radius:12px;display:flex;flex-direction:column;padding:14px}
+.side h4{font-size:15px;margin-bottom:12px}
+.msg{font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:10px;background:#f1f3f4;margin-bottom:10px}
+.msg b{display:block;font-size:12px;margin-bottom:3px}
+.msg.cl{background:#F4EFE6;border:2px solid var(--lil)}
+.msg.cl b{color:var(--or)}
+.pill{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:#fff;color:#202124;border-radius:22px;padding:9px 18px;font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;gap:9px;align-items:center}
+.pill .s{color:var(--or);font-size:19px}
+/* doc / resumo, estilo claro */
+.c{background:var(--bg);color:var(--ink)}
+.chrome{height:34px;background:#EDEAE2;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);flex:none}
+.chrome i{width:11px;height:11px;border-radius:50%;display:block}
+.chrome .url{margin-left:14px;background:#fff;border-radius:7px;height:22px;flex:1;max-width:420px;display:flex;align-items:center;padding:0 10px;font-size:12px;color:var(--mut)}
+.page{flex:1;padding:26px 46px;display:flex;flex-direction:column;gap:12px}
+.page h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:40px;letter-spacing:-.01em}
+.page h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-top:6px}
+.page p,.page li{font-size:18px;line-height:1.5}
+.page ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.page li{display:flex;gap:12px;align-items:center}
+.ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--lil);flex:none}
+.who{margin-left:auto;font-size:14px;font-weight:700;background:#EFE9FE;color:#6d28d9;border-radius:8px;padding:4px 10px}
+.cursor{display:inline-block;width:3px;height:22px;background:var(--lil);vertical-align:-4px;margin-left:2px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--or)}
+.cols{display:flex;gap:18px}
+.box{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+/* aviso beta */
+.info{align-items:center;justify-content:center;gap:22px;text-align:center}
+.info .big{font-family:'Instrument Serif',Georgia,serif;font-size:58px}
+.chips{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.chips span{font-size:22px;font-weight:700;padding:12px 22px;border-radius:14px;background:#fff;border:2px solid var(--line)}
+.chips span.l{background:var(--lil);color:#fff;border-color:var(--lil)}
+/* comentário */
+.cm{background:#fff;color:#111;padding:30px 40px;gap:18px;justify-content:center}
+.cmt{display:flex;gap:14px;align-items:flex-start}
+.cmt .a{width:46px;height:46px;border-radius:50%;flex:none}
+.cmt p{font-size:20px;line-height:1.4}
+.cmt p b{margin-right:8px}
+.cmt small{display:block;color:#8e8e8e;font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- t1: Claude na chamada -->
+<div class="tela m" id="t1">
+ <div class="mtop"><span class="dot"></span>Reunião de planejamento · Google Meet</div>
+ <div class="mbody"><div class="grid">
+  <div class="t"><div class="av" style="background:#1a73e8">M</div><span>Mariana</span></div>
+  <div class="t cl"><div class="av">✳</div><span>Claude</span><div class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></div></div>
+  <div class="t"><div class="av" style="background:#188038">R</div><span>Rafael</span></div>
+  <div class="t"><div class="av" style="background:#e37400">J</div><span>Júlia</span></div>
+ </div></div>
+ <div class="mbar"><b></b><b></b><b class="r"></b><b></b></div>
+</div>
+
+<!-- t2: Claude entrou, como mais um da equipe -->
+<div class="tela m" id="t2">
+ <div class="mtop"><span class="dot"></span>Reunião de planejamento · Google Meet</div>
+ <div class="mbody"><div class="grid">
+  <div class="t"><div class="av" style="background:#1a73e8">M</div><span>Mariana</span></div>
+  <div class="t"><div class="av" style="background:#188038">R</div><span>Rafael</span></div>
+  <div class="t"><div class="av" style="background:#e37400">J</div><span>Júlia</span></div>
+  <div class="t cl"><div class="av">✳</div><span>Claude</span></div>
+ </div></div>
+ <div class="pill"><span class="s">✳</span>Claude entrou na chamada</div>
+ <div class="mbar"><b></b><b></b><b class="r"></b><b></b></div>
+</div>
+
+<!-- t3: aviso no chat -->
+<div class="tela m" id="t3">
+ <div class="mtop"><span class="dot"></span>Reunião de planejamento · Google Meet</div>
+ <div class="mbody">
+  <div class="grid" style="grid-template-columns:1fr">
+   <div class="t cl" style="grid-row:span 2"><div class="av">✳</div><span>Claude</span><div class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></div></div>
+  </div>
+  <div class="side">
+   <h4>Mensagens na chamada</h4>
+   <div class="msg"><b>Mariana</b>Bom dia, pessoal!</div>
+   <div class="msg cl"><b>✳ Claude</b>Oi! Entrei na reunião pra acompanhar. Vou fazer as notas e a transcrição.</div>
+   <div class="msg"><b>Rafael</b>Perfeito 👍</div>
+  </div>
+ </div>
+ <div class="mbar"><b></b><b></b><b class="r"></b><b></b></div>
+</div>
+
+<!-- t4: documento se escrevendo -->
+<div class="tela c" id="t4">
+ <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">claude.ai · documento da reunião</div></div>
+ <div class="page">
+  <span class="badge">✳ Claude escrevendo durante a reunião</span>
+  <h2>Plano do lançamento</h2>
+  <h3>O que a equipe decidiu</h3>
+  <ul>
+   <li><span class="ck"></span>Lançar a campanha na segunda semana do mês</li>
+   <li><span class="ck"></span>Rafael fecha o orçamento com o fornecedor</li>
+   <li><span class="ck"></span>Júlia prepara os textos do site<span class="cursor"></span></li>
+  </ul>
+ </div>
+</div>
+
+<!-- t5: resumo e tarefas de cada um -->
+<div class="tela c" id="t5">
+ <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">claude.ai · reuniões · planejamento</div></div>
+ <div class="page">
+  <h2>Reunião de planejamento</h2>
+  <div class="cols">
+   <div class="box"><h3>Resumo</h3><p style="margin-top:8px;font-size:16.5px">A equipe definiu a data da campanha, o orçamento e quem cuida de cada parte.</p></div>
+   <div class="box" style="flex:1.3"><h3>Tarefas</h3>
+    <ul style="margin-top:10px">
+     <li style="font-size:16.5px"><span class="ck"></span>Fechar orçamento<span class="who">Rafael</span></li>
+     <li style="font-size:16.5px"><span class="ck"></span>Textos do site<span class="who">Júlia</span></li>
+     <li style="font-size:16.5px"><span class="ck"></span>Aprovar a data<span class="who">Mariana</span></li>
+    </ul></div>
+  </div>
+  <p style="font-size:14px;color:var(--mut)">Notas · Transcrição · Resumo · Tarefas</p>
+ </div>
+</div>
+
+<!-- t6: ainda é teste -->
+<div class="tela c info" id="t6">
+ <div class="big">Ainda em teste</div>
+ <div class="chips"><span class="l">Beta</span><span>Só no Google Meet</span><span>Planos Team e Enterprise</span></div>
+ <p style="font-size:17px;color:var(--mut)">Salva notas e transcrição. O áudio não fica guardado.</p>
+</div>
+
+<!-- t7: comenta -->
+<div class="tela c info" id="t7">
+ <div class="big">Tu usaria nas tuas reuniões?</div>
+ <div class="chips"><span class="l">Comenta aqui embaixo 👇</span></div>
+</div>
+
+</body>
+</html>

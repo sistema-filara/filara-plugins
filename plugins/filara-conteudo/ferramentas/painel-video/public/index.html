@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Vídeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Montserrat:wght@700;800&family=Poppins:wght@700;800&family=Anton&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/gsap.min.js"></script>
+<script src="scene.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> Painel de Vídeo <small id="projname"></small></div>
+  <span class="engine" title="O render final usa o motor de motion do HyperFrames">Motor HyperFrames</span>
+  <div class="spacer"></div>
+  <span id="liveflag" class="live" title="Conectado ao Claude">● ao vivo</span>
+  <button id="btnUndo" title="Desfazer última mudança (Ctrl+Z)">↶ Desfazer</button>
+  <div class="menuwrap">
+    <button id="btnExport" class="primary">Exportar ▾</button>
+    <div id="exportMenu" class="menu" hidden>
+      <button data-m="final"><b>Final com motion</b><small>HyperFrames · qualidade alta · demora uns minutos</small></button>
+      <button data-m="draft"><b>Prévia com motion</b><small>HyperFrames · qualidade menor · mais rápido</small></button>
+      <button data-m="rapido"><b>Rascunho rápido</b><small>ffmpeg · só cortes, legendas e textos, sem animação</small></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="preview">
+    <div id="stagewrap">
+      <div id="stage">
+        <video id="video" playsinline preload="auto"></video>
+        <div id="canvas"></div>
+        <div id="loading">Preparando preview…</div>
+        <div id="drophint">Solte aqui para inserir (vídeo/imagem = B-roll · áudio = música)</div>
+      </div>
+    </div>
+    <div id="transport">
+      <button id="btnPlay" title="Espaço">▶</button>
+      <span id="time">0:00.00 / 0:00.00</span>
+      <label class="chk"><input type="checkbox" id="skipCuts" checked> pular cortes</label>
+      <div class="spacer"></div>
+      <button id="btnMarkIn" title="I">[ início</button>
+      <button id="btnMarkOut" title="O">fim ]</button>
+      <button id="btnCutRange" title="X">✂ Cortar</button>
+      <input type="range" id="zoom" min="10" max="240" value="40" title="Zoom da timeline">
+    </div>
+  </section>
+
+  <aside id="side">
+    <nav id="tabs">
+      <button data-tab="insert" class="on">Inserir</button>
+      <button data-tab="props">Editar</button>
+      <button data-tab="changes">Mudanças <b id="badge" hidden>0</b></button>
+      <button data-tab="ask">Claude <b id="askbadge" hidden>0</b></button>
+    </nav>
+    <div id="panel"></div>
+  </aside>
+</main>
+
+<section id="timeline">
+  <div id="labels">
+    <div class="lab ruler"></div>
+    <div class="lab vid">Vídeo<br><small>cortes</small></div>
+    <div class="lab cap">Legendas</div>
+    <div class="lab ovl">Textos</div>
+    <div class="lab mot">Motion</div>
+    <div class="lab brl">B-roll</div>
+    <div class="lab aud">Áudio</div>
+  </div>
+  <div id="scroller">
+    <div id="tlc">
+      <div class="row ruler" id="rowRuler"></div>
+      <div class="row vid" id="rowVid"><canvas id="wave"></canvas></div>
+      <div class="row cap" id="rowCap"></div>
+      <div class="row ovl" id="rowOvl"></div>
+      <div class="row mot" id="rowMot"></div>
+      <div class="row brl" id="rowBrl"></div>
+      <div class="row aud" id="rowAud"></div>
+      <div id="rangeSel"></div>
+      <div id="ph"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<div id="toasts"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

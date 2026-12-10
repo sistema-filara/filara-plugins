@@ -1,0 +1,89 @@
+{
+  "_comentario": "Modelo 1B do Reels 'O Claude virou fábrica de aplicativo' (30/11/2026). Tempos tirados da transcrição (node painel.mjs listar). titulos: troca no começo de cada frase falada; o primeiro é o gancho (maior). telas: PNGs de assets/telas-1b-modelo.html, entram depois que a frase começa e saem antes da próxima troca de título. fimFala: segundo exato em que a voz termina (medir com silencedetect, não confiar na transcrição).",
+  "titulos": [
+    {
+      "ini": 0,
+      "fim": 2.24,
+      "l1": "O Claude virou",
+      "l2": "fábrica de aplicativo",
+      "gancho": true
+    },
+    {
+      "ini": 2.24,
+      "fim": 10.7,
+      "l1": "Novidade da Anthropic",
+      "l2": "Install as app"
+    },
+    {
+      "ini": 10.7,
+      "fim": 17.84,
+      "l1": "Exemplos da Anthropic",
+      "l2": "programas prontos"
+    },
+    {
+      "ini": 17.84,
+      "fim": 24,
+      "l1": "Pensa na tua empresa",
+      "l2": "do teu jeito"
+    },
+    {
+      "ini": 24,
+      "fim": 30.24,
+      "l1": "E é simples",
+      "l2": "menu, instalar, pronto"
+    },
+    {
+      "ini": 30.24,
+      "fim": 35.92,
+      "l1": "Só um aviso",
+      "l2": "cuidado com o acesso"
+    },
+    {
+      "ini": 35.92,
+      "fim": 41.92,
+      "l1": "Ainda é teste",
+      "l2": "mas vale pra todos"
+    },
+    {
+      "ini": 41.92,
+      "fim": "final",
+      "l1": "Qual tu faria?",
+      "l2": "comenta aqui"
+    }
+  ],
+  "telas": [
+    {
+      "ini": 6.4,
+      "fim": 10.7,
+      "tela": "telas/t1.png"
+    },
+    {
+      "ini": 10.8,
+      "fim": 17.84,
+      "tela": "telas/t2.png"
+    },
+    {
+      "ini": 19.28,
+      "fim": 24,
+      "tela": "telas/t3.png"
+    },
+    {
+      "ini": 24.88,
+      "fim": 30.24,
+      "tela": "telas/t4.png"
+    },
+    {
+      "ini": 31.12,
+      "fim": 35.92,
+      "tela": "telas/t5.png"
+    },
+    {
+      "ini": 36.5,
+      "fim": 41.92,
+      "tela": "telas/t6.png"
+    }
+  ],
+  "fimFala": 44.88,
+  "cartaoFinal": "telas/final.png",
+  "_musica": "omitir = faixa padrão da skill (assets/som/musica-fundo-tech-leve.mp3); \"musica\": \"nenhuma\" pula"
+}

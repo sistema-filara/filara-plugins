@@ -1,0 +1,9 @@
+[
+  { "ini": 0,     "fim": 1.76,   "tela": "telas/t1.png", "linha1": "O Claude",              "linha2": "invadiu o Google Meet",        "estilo": "pilula" },
+  { "ini": 1.76,  "fim": 7.76,   "tela": "telas/t2.png", "linha1": "Novidade da Anthropic", "linha2": "o Claude entra na reunião",    "estilo": "sublinhado" },
+  { "ini": 7.76,  "fim": 10.24,  "tela": "telas/t3.png", "linha1": "Ele avisa no chat",     "linha2": "e escuta tudo",                "estilo": "pilula" },
+  { "ini": 10.24, "fim": 15.36,  "tela": "telas/t4.png", "linha1": "Tu pede um documento",  "linha2": "e ele escreve na hora",        "estilo": "sublinhado" },
+  { "ini": 15.36, "fim": 18.8,   "tela": "telas/t5.png", "linha1": "A reunião acaba",       "linha2": "e as tarefas já estão prontas","estilo": "pilula" },
+  { "ini": 18.8,  "fim": 22.32,  "tela": "telas/t6.png", "linha1": "Ainda é teste",         "linha2": "só no Google Meet",            "estilo": "sublinhado" },
+  { "ini": 22.32, "fim": 24.888, "tela": "telas/t7.png", "linha1": "Tu usaria?",            "linha2": "comenta aqui embaixo",         "estilo": "pilula" }
+]

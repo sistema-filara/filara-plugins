@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrossel Vivo</title>
+<!--
+  TEMPLATE do Carrossel Vivo. Código puro: sem framework, sem arquivo de áudio.
+  Como editar:
+   1. Troque os tokens de :root (cores/fontes) pela direção visual do carrossel.
+   2. Substitua o conteúdo dos <section class="slide"> (mantenha a estrutura data-*).
+   3. Ajuste MOOD (bpm, escala, andamento) conforme o tema.
+  Convenções:
+   - data-at="1.2"   segundo (dentro do slide) em que o elemento entra
+   - data-fx="up|pop|wipe|fade|type|zoom|left|right"   tipo de entrada
+   - data-sfx="whoosh|pop|tick|hit|riser|none"          efeito sonoro disparado junto
+   - <section data-dur="6">   duração do slide em segundos (hora do loop/avanço)
+  URL: ?static=1&slide=3  -> mostra o slide 3 já completo (para exportar PNG)
+-->
+<style>
+:root{
+  --bg:#0e0f14; --fg:#f4f1ea; --muted:#9a968c; --accent:#ffb020; --accent2:#4cc9f0;
+  --font-display:"Impact","Arial Black",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --W:1080px; --H:1350px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--font-body)}
+#viewport{position:fixed;inset:0}
+#stage{width:var(--W);height:var(--H);position:absolute;left:50%;top:calc(50% - 28px);overflow:hidden;background:var(--bg);color:var(--fg);transform-origin:center center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;padding:96px 84px;display:flex;flex-direction:column;justify-content:center;gap:32px;visibility:hidden}
+.slide.active{visibility:visible}
+/* estado inicial dos elementos animados */
+[data-at]{opacity:0;will-change:transform,opacity}
+[data-at].in{opacity:1;transition:opacity .45s ease, transform .6s cubic-bezier(.2,.9,.2,1), clip-path .7s cubic-bezier(.7,0,.2,1)}
+[data-fx=up]{transform:translateY(60px)}   [data-fx=up].in{transform:none}
+[data-fx=left]{transform:translateX(-90px)}[data-fx=left].in{transform:none}
+[data-fx=right]{transform:translateX(90px)}[data-fx=right].in{transform:none}
+[data-fx=zoom]{transform:scale(1.25)}      [data-fx=zoom].in{transform:none}
+[data-fx=pop]{transform:scale(.6)}         [data-fx=pop].in{transform:none;transition-timing-function:cubic-bezier(.3,1.6,.5,1)}
+[data-fx=wipe]{clip-path:inset(0 100% 0 0);opacity:1} [data-fx=wipe].in{clip-path:inset(0 0 0 0)}
+[data-fx=type]{opacity:1}
+.static [data-at]{transition:none!important}
+.hud{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:10px;z-index:9}
+.hud button{font:600 14px var(--font-body);padding:8px 14px;border-radius:99px;border:0;background:#ffffff22;color:#fff;cursor:pointer}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#000c;color:#fff;font:700 28px var(--font-body);z-index:20;cursor:pointer}
+.static #start,.static .hud{display:none}
+.progress{position:absolute;left:84px;right:84px;bottom:48px;display:flex;gap:8px}
+.progress i{flex:1;height:6px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.progress i b{display:block;height:100%;width:0;background:var(--accent)}
+
+/* ---- tipografia/estilo dos slides (exemplo; troque livremente) ---- */
+.kicker{font:700 30px var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.h1{font:400 128px/0.98 var(--font-display);text-transform:uppercase}
+.h2{font:400 84px/1.02 var(--font-display);text-transform:uppercase}
+.p{font:500 40px/1.35 var(--font-body);color:var(--fg)}
+.muted{color:var(--muted)}
+.hl{color:var(--accent)}
+.card{background:#ffffff0d;border:2px solid #ffffff22;border-radius:28px;padding:36px}
+.big-num{font:400 300px/1 var(--font-display);color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+  <!-- SLIDE 1: capa -->
+  <section class="slide" data-dur="5">
+    <div class="kicker" data-at="0.2" data-fx="left" data-sfx="tick">Tema do carrossel</div>
+    <div class="h1" data-at="0.6" data-fx="up" data-sfx="hit">Título que<br><span class="hl">para o feed</span></div>
+    <div class="p muted" data-at="1.6" data-fx="fade" data-sfx="pop">Subtítulo curto que promete algo concreto.</div>
+    <div class="p" data-at="2.6" data-fx="pop" data-sfx="whoosh">Deslize →</div>
+  </section>
+
+  <!-- SLIDE 2: ponto 1 -->
+  <section class="slide" data-dur="6">
+    <div class="big-num" data-at="0.2" data-fx="zoom" data-sfx="hit">01</div>
+    <div class="h2" data-at="0.8" data-fx="wipe" data-sfx="whoosh">Primeira ideia forte</div>
+    <div class="card p" data-at="1.8" data-fx="up" data-sfx="pop">Uma frase de explicação. Uma ideia por slide.</div>
+    <div class="card p" data-at="3.0" data-fx="up" data-sfx="pop">Os blocos entram um a um, no ritmo da batida.</div>
+  </section>
+
+  <!-- SLIDE 3: fechamento / CTA -->
+  <section class="slide" data-dur="5">
+    <div class="h1" data-at="0.3" data-fx="pop" data-sfx="hit">Gostou?</div>
+    <div class="p" data-at="1.2" data-fx="up" data-sfx="pop">Salva pra depois e manda pra quem precisa.</div>
+    <div class="h2 hl" data-at="2.2" data-fx="wipe" data-sfx="riser">@seuperfil</div>
+  </section>
+
+  <div class="progress" id="progress"></div>
+</div></div>
+
+<div id="start">▶ Toque para começar (com som)</div>
+<div class="hud"><button id="prev">◀</button><button id="play">⏸</button><button id="next">▶</button><button id="mute">🔊</button></div>
+
+<script>
+/* =========================================================
+   MOTOR: um relógio único (AudioContext) dirige imagem E som.
+   É isso que mantém tudo sincronizado no segundo certo.
+   ========================================================= */
+const MOOD = { bpm: 100, root: 220, scale: [0,3,5,7,10], kick:true, hat:true, bass:true, pad:true, vol:.55 };
+// Presets: cinematográfico {bpm:78,scale:[0,3,7,10]} | urbano {bpm:96,hat:true} | frio {bpm:110,scale:[0,2,7,9]} | intimista {bpm:68,kick:false}
+
+const $ = s => [...document.querySelectorAll(s)];
+const slides = $('.slide');
+const params = new URLSearchParams(location.search);
+const STATIC = params.has('static');
+let cur = 0, ctx, master, muted = false, playing = true, t0 = 0, pausedAt = 0, rafId, sfxSched = [];
+
+/* ---------- Áudio sintetizado (zero arquivos) ---------- */
+function initAudio(){
+  ctx = new (window.AudioContext||window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = MOOD.vol; master.connect(ctx.destination);
+}
+function env(g,t,a,d,peak=1){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+d); }
+function osc(type,f,t,dur,peak,dest=master,fEnd){
+  const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
+  if(fEnd) o.frequency.exponentialRampToValueAtTime(fEnd,t+dur);
+  env(g,t,.005,dur,peak); o.connect(g).connect(dest); o.start(t); o.stop(t+dur+.05);
+}
+function noise(t,dur,peak,hp=2000,dest=master,sweep){
+  const len=ctx.sampleRate*dur, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const s=ctx.createBufferSource(); s.buffer=b;
+  const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.setValueAtTime(hp,t);
+  if(sweep) f.frequency.exponentialRampToValueAtTime(sweep,t+dur);
+  const g=ctx.createGain(); env(g,t,.01,dur,peak); s.connect(f).connect(g).connect(dest); s.start(t);
+}
+const SFX = {
+  whoosh:t=>noise(t,.5,.35,400,master,5000),
+  pop:t=>osc('sine',520,t,.14,.5,master,200),
+  tick:t=>osc('square',1800,t,.04,.12),
+  hit:t=>{osc('sine',140,t,.35,.9,master,45); noise(t,.12,.25,800)},
+  riser:t=>noise(t,1.2,.3,300,master,6000),
+  none:()=>{}
+};
+
+/* Música gerada: grade de batidas. Tudo agendado a partir do mesmo relógio. */
+function scheduleMusic(from, to){           // from/to em segundos do relógio global
+  const beat=60/MOOD.bpm;
+  for(let b=Math.ceil(from/beat); b*beat<to; b++){
+    const t=b*beat + t0, idx=b%16;
+    if(t<ctx.currentTime) continue;
+    if(MOOD.kick && idx%4===0) osc('sine',150,t,.28,.8,master,42);
+    if(MOOD.hat && idx%2===1) noise(t,.05,.12,7000);
+    if(MOOD.bass && idx%4===0){ const n=MOOD.scale[(b>>2)%MOOD.scale.length]; osc('triangle',MOOD.root/2*2**(n/12),t,beat*2.5,.35); }
+    if(MOOD.pad && idx%8===0){ const n=MOOD.scale[(b>>3)%MOOD.scale.length]; [0,7].forEach(k=>osc('sawtooth',MOOD.root*2**((n+k)/12),t,beat*7,.04)); }
+  }
+}
+
+/* ---------- Linha do tempo ---------- */
+const slideStart = []; let total = 0;
+slides.forEach(s=>{ slideStart.push(total); total += +s.dataset.dur||5; });
+const clock = () => (ctx ? ctx.currentTime - t0 : 0);      // segundos globais
+function slideLocal(t){ let i=slideStart.findIndex((s,k)=> t>=s && (k===slides.length-1 || t<slideStart[k+1])); return {i, lt:t-slideStart[i]}; }
+
+function show(i){
+  cur=i; slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  $('.progress i b').forEach((b,k)=>b.style.width = k<i?'100%':'0');
+}
+function applyTime(i, lt){
+  slides[i].querySelectorAll('[data-at]').forEach(el=>{
+    const on = lt >= +el.dataset.at; el.classList.toggle('in', on);
+    if(el.dataset.fx==='type'){
+      const full=el.dataset.full ??= el.textContent; const n = on ? Math.min(full.length, Math.floor((lt-el.dataset.at)*28)) : 0;
+      el.textContent = full.slice(0,n);
+    }
+  });
+  const bar=$('.progress i b')[i]; if(bar) bar.style.width = Math.min(100, lt/(+slides[i].dataset.dur||5)*100)+'%';
+}
+function scheduleSfx(i){                      // agenda os efeitos do slide no relógio de áudio
+  sfxSched=[]; if(!ctx) return;
+  slides[i].querySelectorAll('[data-sfx]').forEach(el=>{
+    const t = t0 + slideStart[i] + +el.dataset.at;
+    if(t>=ctx.currentTime && el.dataset.sfx!=='none') (SFX[el.dataset.sfx]||SFX.pop)(t);
+  });
+}
+function seek(t){
+  t = (t+total)%total; t0 = ctx.currentTime - t;
+  const {i}=slideLocal(t); show(i); scheduleSfx(i); lastMusic=t; scheduleMusic(t,t+2);
+}
+let lastMusic=0, lastSlide=-1;
+function tick(){
+  rafId=requestAnimationFrame(tick); if(!ctx||!playing) return;
+  const t=clock(); if(t>=total){ seek(0); return; }
+  const {i,lt}=slideLocal(t);
+  if(i!==lastSlide){ lastSlide=i; show(i); scheduleSfx(i); }
+  applyTime(i,lt);
+  if(t+1>lastMusic){ scheduleMusic(lastMusic,lastMusic+2); lastMusic+=2; }
+}
+
+/* ---------- Controles ---------- */
+$('.progress').forEach(p=>slides.forEach(()=>p.insertAdjacentHTML('beforeend','<i><b></b></i>')));
+function fit(){ const s=Math.min(innerWidth/1080, (innerHeight-(STATIC?0:56))/1350); document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize',fit); fit();
+
+if(STATIC){                                   // modo exportação de PNG: slide completo, sem áudio
+  document.body.classList.add('static');
+  const n=Math.max(0,(+params.get('slide')||1)-1); show(n);
+  slides[n].querySelectorAll('[data-at]').forEach(e=>{ e.classList.add('in'); if(e.dataset.fx==='type') e.textContent=e.dataset.full||e.textContent; });
+  $('.progress i b').forEach((b,k)=>b.style.width=k<=n?'100%':'0');
+}else{
+  show(0);
+  document.getElementById('start').onclick=e=>{ e.currentTarget.remove(); initAudio(); t0=ctx.currentTime; lastSlide=-1; lastMusic=0; scheduleMusic(0,2); lastMusic=2; tick(); };
+  document.getElementById('play').onclick=e=>{ playing=!playing; e.target.textContent=playing?'⏸':'▶'; if(playing){ t0=ctx.currentTime-pausedAt; ctx.resume(); } else { pausedAt=clock(); ctx.suspend(); } };
+  document.getElementById('next').onclick=()=>ctx&&seek(slideStart[(cur+1)%slides.length]);
+  document.getElementById('prev').onclick=()=>ctx&&seek(slideStart[(cur-1+slides.length)%slides.length]);
+  document.getElementById('mute').onclick=e=>{ muted=!muted; master.gain.value=muted?0:MOOD.vol; e.target.textContent=muted?'🔇':'🔊'; };
+  addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next.click(); if(e.key==='ArrowLeft') prev.click(); if(e.key===' ') play.click(); });
+}
+</script>
+</body>
+</html>

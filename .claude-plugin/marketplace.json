@@ -1,0 +1,12 @@
+{
+  "name": "filara",
+  "description": "Plugins internos da Filara para o Claude Code.",
+  "owner": { "name": "Filara" },
+  "plugins": [
+    {
+      "name": "filara-conteudo",
+      "source": "./plugins/filara-conteudo",
+      "description": "Fluxo de conteúdo do Tiesco: Reels com clone, voz clonada, cortes de vídeo, painel de edição, carrossel e story do blog."
+    }
+  ]
+}
