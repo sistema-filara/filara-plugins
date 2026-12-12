@@ -1,8 +1,4 @@
----
-name: painel-video
-description: Painel local de edição de vídeo (timeline, preview, legendas, textos, motion do HyperFrames, B-roll, áudio, cortes de respiro) onde o Tiesco vê ao vivo cada mudança que o Claude faz, destacada, e pode mexer em tudo ou pedir alterações e B-roll pelo próprio painel. Use quando o Tiesco pedir pra editar um vídeo vendo o resultado, abrir o painel de vídeo, cortar respiros, ajustar legenda/texto/motion de um vídeo, gerar B-roll, ou disser "olha o painel", "vê os pedidos do painel".
----
-
+<!-- Capítulo da skill conteudo-filara. Quem chega aqui já passou pelas etapas 1 a 4 do SKILL.md. -->
 # Painel de Vídeo
 
 Ferramenta: `${CLAUDE_PLUGIN_ROOT}/ferramentas/painel-video/` (só Node + ffmpeg; o render final usa `npx hyperframes`). Chamada abaixo de `painel.mjs` e `server.mjs`: sempre com o caminho completo.

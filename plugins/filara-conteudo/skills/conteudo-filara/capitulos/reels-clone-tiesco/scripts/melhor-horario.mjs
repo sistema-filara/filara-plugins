@@ -1,6 +1,6 @@
 // Descobre o melhor horário de postar no @tiescoscherer: seguidores online por hora + desempenho dos posts por hora.
 import fs from 'node:fs';
-import { exigir } from '../../../ferramentas/config.mjs';
+import { exigir } from '../../../../../ferramentas/config.mjs';
 const [slug = 'tiescoscherer'] = process.argv.slice(2);
 const env = exigir('DIRECTUS_URL', 'DIRECTUS_TOKEN');
 const D = env.DIRECTUS_URL, H = { Authorization: `Bearer ${env.DIRECTUS_TOKEN}` }, G = 'https://graph.facebook.com/v19.0';

@@ -18,7 +18,7 @@ if (story && (teste || process.argv.some((a) => a.startsWith('--colab=')))) thro
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const capaFile = arg('capa');
 const hora = arg('hora'), colab = arg('colab')?.split(','), hubId = arg('hub');
-import { exigir } from '../../../ferramentas/config.mjs';
+import { exigir } from '../../../../../ferramentas/config.mjs';
 const [video, legendaFile, slug] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const env = exigir('DIRECTUS_URL', 'DIRECTUS_TOKEN');
 const D = env.DIRECTUS_URL, DT = env.DIRECTUS_TOKEN, G = 'https://graph.facebook.com/v19.0';

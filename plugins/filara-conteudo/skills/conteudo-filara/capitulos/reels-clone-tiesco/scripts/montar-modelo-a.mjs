@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Monta o "modelo A" (molde da referência, claro) num projeto do Painel de Vídeo.
 // Uso (da pasta de trabalho):
-//   node "${CLAUDE_PLUGIN_ROOT}/skills/reels-clone-tiesco/scripts/montar-modelo-a.mjs" <projeto> <segmentos.json>
+//   node "${CLAUDE_PLUGIN_ROOT}/skills/conteudo-filara/capitulos/reels-clone-tiesco/scripts/montar-modelo-a.mjs" <projeto> <segmentos.json>
 // segmentos.json = [{ "ini": 0, "fim": 1.76, "tela": "telas/t1.png", "linha1": "O Claude", "linha2": "invadiu o Google Meet", "estilo": "pilula" }, ...]
 //   tela: caminho relativo à pasta do projeto (PNG 1944x1120 gerado de assets/telas-modelo.html)
 //   estilo: pilula | sublinhado  (alternar entre os segmentos)
@@ -14,7 +14,7 @@ import path from 'node:path';
 const [proj, segFile] = process.argv.slice(2);
 if (!proj || !segFile) { console.error('uso: montar-modelo-a.mjs <projeto> <segmentos.json>'); process.exit(1); }
 const segs = JSON.parse(fs.readFileSync(segFile, 'utf8'));
-import { PROJETOS, PAINEL } from '../../../ferramentas/config.mjs';
+import { PROJETOS, PAINEL } from '../../../../../ferramentas/config.mjs';
 const pdir = path.join(PROJETOS, proj);
 const run = (...a) => { const r = spawnSync('node', [path.join(PAINEL, 'painel.mjs'), ...a, '--p', proj], { encoding: 'utf8' }); if (r.status !== 0) { console.error(r.stderr); process.exit(1); } return r.stdout; };
 

@@ -2,7 +2,7 @@
 """Corte vertical 1080x1920 com legenda na identidade Filara.
 
 Uso: python cortar.py config.json
-Todos os tempos do config sao segundos do video de entrada. Formato em ../SKILL.md.
+Todos os tempos do config sao segundos do video de entrada. Formato em ../CAPITULO.md.
 """
 import json, os, shutil, subprocess, sys, urllib.request
 

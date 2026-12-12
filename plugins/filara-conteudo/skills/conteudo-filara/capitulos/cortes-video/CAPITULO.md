@@ -1,8 +1,4 @@
----
-name: cortes-video
-description: Use quando o Tiesco pedir corte, Reels ou trecho a partir de um vídeo gravado de verdade (Filara Cast, podcast, programa de rádio como o DNA Empreendedor, live, entrevista, vídeo do YouTube ou do Drive), pedir "acha uma participação minha", "o que dá pra virar conteúdo", momentos engraçados ou de engajamento, modelos de corte, ou mandar o corte pro Drive e pro grupo Gestão de Mídia. Não é para vídeo com clone (reels-clone-tiesco).
----
-
+<!-- Capítulo da skill conteudo-filara. Quem chega aqui já passou pelas etapas 1 a 4 do SKILL.md. -->
 # Cortes de vídeo gravado
 
 Leia antes: `${CLAUDE_PLUGIN_ROOT}/ferramentas/regras-filara.md`.

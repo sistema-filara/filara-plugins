@@ -1,8 +1,4 @@
----
-name: story-post-blog
-description: Story de aviso de post novo no blog da Filara para a @filaraoficial (formato A, aprovado em 10/12/2026): tela real do post rolando no celular com 3 frases curtas trocando, 13 s, sem som. Use quando pedirem "story do post do blog", "avisa no story que saiu post novo", ou depois de publicar um post no blog da Filara.
----
-
+<!-- Capítulo da skill conteudo-filara. Quem chega aqui já passou pelas etapas 1 a 4 do SKILL.md. -->
 # Story de post novo no blog
 
 Quem usa pode ser o Tiesco ou alguém do time de mídia. A escrita e a publicação do post ficam com o Tiesco; esta skill só faz o story de aviso de um post que já está no ar.

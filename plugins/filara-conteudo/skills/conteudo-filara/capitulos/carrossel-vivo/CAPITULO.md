@@ -1,8 +1,4 @@
----
-name: carrossel-vivo
-description: Cria "carrosséis vivos" para Instagram/LinkedIn — carrosséis com motion graphics, textos e elementos animados, transições e música + efeitos sonoros sincronizados, feitos 100% em código (HTML/CSS/JS + Web Audio), sem ferramenta paga de animação, música ou SFX. Entrega primeiro os slides estáticos em PNG e depois a versão animada. Use SEMPRE que o usuário pedir carrossel (mesmo "estático"), carrossel animado, carrossel com movimento/som/música, "carrossel que pare o feed", carrossel a partir de um tema, de um site/produto de referência ou de um perfil de marca, ou citar "carrossel vivo", mesmo que não mencione animação.
----
-
+<!-- Capítulo da skill conteudo-filara. Quem chega aqui já passou pelas etapas 1 a 4 do SKILL.md. -->
 # Carrossel Vivo
 
 Um carrossel vivo é um carrossel que se comporta como vídeo: textos e elementos entram em sequência, há transições entre slides e a trilha e os efeitos sonoros batem no segundo certo. Essa skill é uma reconstrução do método do Filipe (canal de IA/design) apresentado no vídeo "Crie Carrosséis VIRAIS com Motion Graphics por R$0".

@@ -3,9 +3,9 @@
 // no Reels "O Claude virou fábrica de aplicativo" (painel-video/projetos/2026-11-30-claude-instalar-app/).
 //
 // Uso (da pasta de trabalho, com o painel PARADO, porque troca o video.mp4):
-//   node "${CLAUDE_PLUGIN_ROOT}/skills/reels-clone-tiesco/scripts/montar-modelo-1b.mjs" <projeto> <segmentos.json>
+//   node "${CLAUDE_PLUGIN_ROOT}/skills/conteudo-filara/capitulos/reels-clone-tiesco/scripts/montar-modelo-1b.mjs" <projeto> <segmentos.json>
 // Antes: `painel.mjs init` feito e legendas corrigidas pelo glossário. Formato do JSON:
-//   ${CLAUDE_PLUGIN_ROOT}/skills/reels-clone-tiesco/assets/segmentos-exemplo-1b-claude-app.json
+//   ${CLAUDE_PLUGIN_ROOT}/skills/conteudo-filara/capitulos/reels-clone-tiesco/assets/segmentos-exemplo-1b-claude-app.json
 //
 // O que faz (tudo pelo painel.mjs, então aparece como "Claude" no histórico):
 //  1. Rosto em tela cheia (moldura cheio); legenda branca com contorno preto, 78 px, y 0.84.
@@ -23,7 +23,7 @@ import path from 'node:path';
 const [proj, segFile] = process.argv.slice(2);
 if (!proj || !segFile) { console.error('uso: montar-modelo-1b.mjs <projeto> <segmentos.json>'); process.exit(1); }
 const S = JSON.parse(fs.readFileSync(segFile, 'utf8'));
-import { PROJETOS, PAINEL } from '../../../ferramentas/config.mjs';
+import { PROJETOS, PAINEL } from '../../../../../ferramentas/config.mjs';
 const pdir = path.join(PROJETOS, proj);
 const run = (...a) => { const r = spawnSync('node', [path.join(PAINEL, 'painel.mjs'), ...a, '--p', proj], { encoding: 'utf8' }); if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(1); } return r.stdout; };
 const ff = (...a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { encoding: 'utf8' }); if (r.status !== 0) { console.error(r.stderr); process.exit(1); } };

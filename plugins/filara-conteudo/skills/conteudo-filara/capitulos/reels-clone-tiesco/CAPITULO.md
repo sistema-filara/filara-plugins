@@ -1,8 +1,4 @@
----
-name: reels-clone-tiesco
-description: Receita pronta do Reels com o clone do Tiesco, de ponta a ponta até postar no Instagram. Pauta (novidade do Claude/IA) → roteiro na voz dele (conferido por script) → áudio com a voz clonada no ElevenLabs no tempo exato → clone do HeyGen → montagem no Painel de Vídeo no modelo 1B (rosto em tela cheia) ou A (apresentador em cartão) → final com respiro, música baixinha → exportar → legenda e post no @tiescoscherer pela Graph API. Já traz pastas, IDs, cores, regras de voz, scripts e armadilhas. Use SEMPRE que o Tiesco pedir um vídeo/Reels "com o clone", "com o meu clone", "preciso fazer um reels meu", "no mesmo modelo do último", "notícia de IA em vídeo", "gera o áudio no Eleven e o vídeo no HeyGen", "posta no meu Instagram", mesmo que não diga "skill".
----
-
+<!-- Capítulo da skill conteudo-filara. Quem chega aqui já passou pelas etapas 1 a 4 do SKILL.md. -->
 # Reels com o clone do Tiesco
 
 ## Antes de tudo (plugin Filara Conteúdo)
