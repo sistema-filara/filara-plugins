@@ -86,3 +86,13 @@ test('CLI sai com 3 em link vencido', async () => {
   } finally { s.close(); }
 });
 
+
+test('enviar com link vencido (403 antes de ler o corpo) avisa link_vencido', async () => {
+  const { s, url } = await servidor((q, r) => { r.statusCode = 403; r.end('vencido'); });
+  const arq = path.join(tmp(), 'v.mp4');
+  fs.writeFileSync(arq, '');
+  fs.truncateSync(arq, 20 * 1024 * 1024);
+  try {
+    await assert.rejects(enviar(arq, url, 'video/mp4'), (e) => e.codigo === 'link_vencido');
+  } finally { s.close(); }
+});

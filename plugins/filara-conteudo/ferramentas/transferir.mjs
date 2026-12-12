@@ -41,10 +41,13 @@ export async function enviar(arquivo, url, mime) {
     headers: { 'Content-Type': mime, 'Content-Length': bytes },
   });
   const resposta = new Promise((ok, erro) => { req.on('response', ok); req.on('error', erro); });
-  await pipeline(fs.createReadStream(arquivo), req);
+  // O servidor pode recusar (link vencido) antes de ler o corpo: a resposta vale mais que o erro do envio.
+  const envio = pipeline(fs.createReadStream(arquivo), req).then(() => null, (e) => e);
   const r = await resposta;
   r.resume();
-  if (r.statusCode < 200 || r.statusCode >= 300) throw falha(r.statusCode, 'O envio');
+  if (r.statusCode < 200 || r.statusCode >= 300) { req.destroy(); throw falha(r.statusCode, 'O envio'); }
+  const erro = await envio;
+  if (erro) throw erro;
   return { bytes };
 }
 
