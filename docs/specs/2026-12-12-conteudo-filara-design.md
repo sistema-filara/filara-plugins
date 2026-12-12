@@ -81,6 +81,9 @@ Novas (os nomes são sugestão):
 | `gerar_voz` | texto → voz clonada do Tiesco no ElevenLabs, com a config já aprovada (clone v2, multilingual_v2, stability 0.40, speed 1.0) | URL temporária do áudio + duração |
 | `gerar_clone` / `status_clone` | áudio → vídeo do clone no HeyGen (conta da Filara) | id do job → URL temporária do vídeo |
 | `postar_instagram` | Reels, carrossel ou imagem, legenda, conta, agora ou data/hora (Graph API, tokens de `sf_instagram_contas`) | id do post ou do agendamento |
+| `insights_instagram` | números dos posts, seguidores e horário em que o público está online (análise semanal e melhor horário) | posts com métricas, seguidores, online por hora |
+
+Interfaces exatas: `contrato-mcp-conteudo.md`.
 
 Regras do servidor:
 - Nenhuma ferramenta devolve chave ou token. Arquivo grande nunca trafega na chamada do MCP, só por URL temporária.
