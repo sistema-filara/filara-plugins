@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como começar no conteúdo da Filara</title>
+<meta name="claude:search" content="Passo a passo ilustrado pra pessoa do time de mídia preparar o computador e o Claude: instalar o app, ligar o conector do sistema, instalar o plugin de conteúdo, conferir a máquina e pedir o primeiro conteúdo. Lista numerada com o que digitar e o que aparece na tela, como um manual de instalação.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1A1030);--ink:light-dark(#111118,#f3eefc);--soft:light-dark(#ECE3FB,#2a1b4a);--mut:light-dark(#5a5468,#b9acd6);--rx:#A834E0;--ap:#7A2BD6;--am:#F8CB34;--line:light-dark(#d9cdf2,#3d2a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;line-height:1.1;margin:0}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#1A1030;color:#fff;padding:40px 0 30px}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800;max-width:18ch}
+header p{color:#d9ccf3;max-width:60ch;margin:14px 0 0;font-size:17px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{color:#1A1030;background:#ECE3FB;border-radius:99px;padding:6px 12px;text-decoration:none;font-size:14px;font-weight:700}
+.aviso{background:var(--am);color:#111118;padding:14px 0;font-weight:700}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.passo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.num{width:48px;height:48px;border-radius:50%;background:var(--rx);color:#fff;display:grid;place-items:center;font:800 22px Montserrat,Arial}
+h2{font-size:clamp(21px,3vw,27px);margin:8px 0 12px}
+ol.sub{margin:0;padding-left:20px}
+ol.sub li{margin:8px 0}
+.tela{border:2px solid var(--line);border-radius:12px;margin:14px 0 4px;overflow:hidden;max-width:560px}
+.tela .barra{background:var(--soft);padding:6px 10px;font-size:12px;color:var(--mut)}
+.tela .corpo{padding:14px;font-size:15px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:10px 0;max-width:640px}
+.cmd code{flex:1;background:#111118;color:#f3eefc;border-radius:8px;padding:12px 14px;font:15px/1.4 Consolas,monospace;overflow-x:auto;white-space:pre}
+.cmd button{background:var(--ap);color:#fff;border:0;border-radius:8px;padding:0 16px;font-weight:700;min-height:44px;cursor:pointer}
+.cmd button:focus-visible{outline:3px solid var(--am)}
+.ok{color:light-dark(#1d7a3a,#7fe0a0);font-weight:700}
+.dica{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.nao li{margin:6px 0}
+b.bt{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Como começar a fazer conteúdo da Filara no seu Claude</h1>
+<p>Uma vez por computador, uns 20 minutos. Depois disso é só pedir: "preciso de um conteúdo sobre…". Você não precisa de nenhuma senha de serviço nem de chave: tudo passa pelo seu login do sistema Filara.</p>
+<nav class="nav"><a href="#p1">1. App</a><a href="#p2">2. Conector</a><a href="#p3">3. Claude Code</a><a href="#p4">4. Plugin</a><a href="#p5">5. Conferir</a><a href="#p6">6. Primeiro conteúdo</a><a href="#atualizar">Atualizar</a></nav>
+</div></header>
+<div class="aviso"><div class="w">Vale a partir da versão 0.2 do plugin. O Tiesco avisa no grupo Gestão de Mídia quando ela sair.</div></div>
+
+<section id="p1"><div class="w passo"><div class="num">1</div><div>
+<h2>Instalar o app do Claude</h2>
+<ol class="sub">
+<li>Abra <a href="https://claude.ai/download">claude.ai/download</a> e baixe a versão pra Windows (ou Mac).</li>
+<li>Instale e abra o app.</li>
+<li>Entre com <b>a sua conta da Filara</b>, a mesma que o Tiesco liberou pra você.</li>
+</ol>
+<p class="ok">Pronto quando: você vê a tela de conversa do Claude, com o seu nome no canto.</p>
+<div class="dica">Use sempre o app, não o site nem o Antigravity. A edição dos vídeos roda no seu computador e só funciona pelo app.</div>
+</div></div></section>
+
+<section id="p2"><div class="w passo"><div class="num">2</div><div>
+<h2>Ligar o conector do sistema Filara</h2>
+<ol class="sub">
+<li>No app, clique no seu nome (canto de baixo à esquerda) e depois em <b class="bt">Configurações</b>.</li>
+<li>Abra <b class="bt">Conectores</b>.</li>
+<li>Procure <b>Filara MCP</b> na lista e clique em <b class="bt">Conectar</b>.</li>
+<li>Vai abrir a tela de login do sistema Filara. Entre com <b>o seu e-mail e a sua senha do sistema</b> e autorize.</li>
+</ol>
+<div class="tela"><div class="barra">Configurações › Conectores</div><div class="corpo">Filara MCP &nbsp;·&nbsp; <span class="ok">Conectado</span></div></div>
+<p class="ok">Pronto quando: aparece "Conectado" ao lado de Filara MCP.</p>
+<div class="dica">Não achou "Filara MCP" na lista? Avise o Tiesco no grupo Gestão de Mídia: ele adiciona o conector pra sua conta.</div>
+</div></div></section>
+
+<section id="p3"><div class="w passo"><div class="num">3</div><div>
+<h2>Abrir o Claude Code dentro do app</h2>
+<ol class="sub">
+<li>No topo do app, troque de <b class="bt">Chat</b> para <b class="bt">Code</b>.</li>
+<li>Ele pede uma pasta pra trabalhar. Escolha a sua pasta de usuário (<code>C:\Users\seu-nome</code>). Na primeira conferência (passo 5) ele cria a pasta <b>Filara Conteudo</b> lá dentro, e daí em diante você abre direto nela.</li>
+</ol>
+<p class="ok">Pronto quando: aparece uma caixa de mensagem com a pasta escolhida em cima.</p>
+</div></div></section>
+
+<section id="p4"><div class="w passo"><div class="num">4</div><div>
+<h2>Instalar o plugin de conteúdo</h2>
+<p>Na caixa de mensagem do Code, cole uma linha por vez e aperte Enter:</p>
+<div class="cmd"><code>/plugin marketplace add sistema-filara/filara-plugins</code><button type="button" data-c="/plugin marketplace add sistema-filara/filara-plugins">Copiar</button></div>
+<div class="cmd"><code>/plugin install filara-conteudo@filara</code><button type="button" data-c="/plugin install filara-conteudo@filara">Copiar</button></div>
+<div class="cmd"><code>/reload-plugins</code><button type="button" data-c="/reload-plugins">Copiar</button></div>
+<p class="ok">Pronto quando: ele confirma que o plugin <b>filara-conteudo</b> foi instalado.</p>
+<div class="dica">Se perguntar se confia no plugin, responda que sim: ele é da Filara.</div>
+</div></div></section>
+
+<section id="p5"><div class="w passo"><div class="num">5</div><div>
+<h2>Conferir se o computador está pronto</h2>
+<p>Escreva pro Claude:</p>
+<div class="cmd"><code>confere se meu computador está pronto pro conteúdo</code><button type="button" data-c="confere se meu computador está pronto pro conteúdo">Copiar</button></div>
+<p>Ele confere os programas de edição (ffmpeg, Python, Node), cria a pasta <b>Filara Conteudo</b> e testa o conector. A resposta vem em linhas <b>OK</b> e <b>FALTA</b>.</p>
+<ol class="sub">
+<li><b>Faltou programa?</b> Ele te passa um comando pra colar no <b>PowerShell</b> (menu Iniciar → digite PowerShell → abrir). O instalador pode pedir permissão de administrador: aceite. Quando terminar, feche e abra o app do Claude e peça a conferência de novo.</li>
+<li><b>Faltou o conector?</b> Volte ao passo 2.</li>
+</ol>
+<p class="ok">Pronto quando: a última linha diz "Tudo pronto" e o conector respondeu.</p>
+</div></div></section>
+
+<section id="p6"><div class="w passo"><div class="num">6</div><div>
+<h2>Fazer o primeiro conteúdo</h2>
+<p>Peça do seu jeito. Por exemplo:</p>
+<div class="cmd"><code>preciso de um conteúdo sobre a novidade do Claude desta semana pro @filaraoficial</code><button type="button" data-c="preciso de um conteúdo sobre a novidade do Claude desta semana pro @filaraoficial">Copiar</button></div>
+<p>O que acontece, sempre nesta ordem:</p>
+<ol class="sub">
+<li>Ele propõe o formato (imagem, carrossel, story, corte ou Reels com o clone) e a conta.</li>
+<li>Procura no Drive da Filara o que já existe sobre o assunto.</li>
+<li><b>Manda um link</b> de uma página com as opções de gancho e o texto. Abra, olhe e responda qual quer (pode ser pelo celular).</li>
+<li>Produz. Vídeo pode levar alguns minutos, porque renderiza no seu computador.</li>
+<li>Põe a peça pronta na mesma página pra você conferir.</li>
+<li>Com o seu ok, salva no Drive e posta ou programa no Instagram.</li>
+<li>Mostra a mensagem pro grupo <b>Gestão de Mídia</b> com o link. Você diz <b>"pode mandar"</b> e ela sai.</li>
+</ol>
+<div class="dica">Você aprova sozinho, não precisa esperar o Tiesco. O aviso no grupo é o que mantém todo mundo sabendo o que saiu.</div>
+</div></div></section>
+
+<section id="atualizar"><div class="w">
+<h2>Quando o Tiesco avisar que tem versão nova</h2>
+<div class="cmd"><code>/plugin marketplace update filara</code><button type="button" data-c="/plugin marketplace update filara">Copiar</button></div>
+<div class="cmd"><code>/reload-plugins</code><button type="button" data-c="/reload-plugins">Copiar</button></div>
+<h2 style="margin-top:28px">O que não fazer</h2>
+<ul class="nao">
+<li>Não cole senha nem chave de nenhum serviço no Claude. Se ele pedir, está errado: avise o Tiesco.</li>
+<li>Não edite os arquivos do plugin: eles são trocados a cada versão. Ideia de melhoria vai pro Tiesco.</li>
+<li>Não guarde projetos de vídeo no OneDrive. Eles ficam em <b>Filara Conteudo</b>, que é pesado de propósito.</li>
+</ul>
+</div></section>
+
+<script>
+{
+for (const b of document.querySelectorAll('button[data-c]')) {
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copiado'; }
+    catch { b.textContent = 'Selecione e copie'; }
+    setTimeout(() => { b.textContent = 'Copiar'; }, 1800);
+  });
+}
+}
+</script>
+</body>
+</html>
