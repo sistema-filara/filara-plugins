@@ -1,7 +1,7 @@
 ﻿# Prepara um computador Windows pro plugin Filara Conteúdo.
 # Rodar no PowerShell:  powershell -ExecutionPolicy Bypass -File instalar.ps1
 # Instala o que faltar (Node, Python, ffmpeg, Git, GitHub CLI, yt-dlp, Playwright),
-# cria a pasta de trabalho e o arquivo de chaves vazio. Não instala de novo o que já existe.
+# cria a pasta de trabalho. Chaves não ficam aqui: vêm do conector do sistema Filara. Não instala de novo o que já existe.
 
 $ErrorActionPreference = 'Continue'
 
@@ -31,26 +31,6 @@ if (Tem 'python') {
 $trabalho = Join-Path $HOME 'Filara Conteudo\projetos'
 New-Item -ItemType Directory -Force $trabalho | Out-Null
 Write-Host "OK    pasta de trabalho: $(Split-Path $trabalho)"
-
-$pastaChaves = Join-Path $HOME '.filara'
-$arquivoChaves = Join-Path $pastaChaves 'conteudo.env'
-New-Item -ItemType Directory -Force $pastaChaves | Out-Null
-if (-not (Test-Path $arquivoChaves)) {
-  $modelo = @'
-# Chaves do fluxo de conteúdo da Filara. Uma por linha, NOME=valor. Não mande este arquivo por WhatsApp nem e-mail.
-ELEVENLABS_API_KEY=
-ELEVENLABS_VOICE_ID=
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
-GOOGLE_REFRESH_TOKEN=
-EVOLUTION_API_URL=
-EVOLUTION_API_KEY=
-DIRECTUS_URL=
-DIRECTUS_TOKEN=
-'@
-  [IO.File]::WriteAllText($arquivoChaves, $modelo, (New-Object Text.UTF8Encoding $false))
-  Write-Host "OK    arquivo de chaves criado (vazio): $arquivoChaves"
-} else { Write-Host "OK    arquivo de chaves já existe: $arquivoChaves" }
 
 if (Tem 'gh') {
   gh auth status 2>$null | Out-Null
