@@ -101,6 +101,6 @@ Regras do servidor:
 - Ordem sugerida: MCP primeiro (sem ele o time não roda nada), depois a skill, e por último tirar o `conteudo.env` do `conteudo-comecar`.
 - Subir `version` do plugin e manter as skills locais do Tiesco em sincronia (ver pergunta em aberto abaixo).
 
-## Em aberto (Tiesco)
+## Decidido na aprovação (12/12)
 
-- Depois da migração, o Tiesco passa a usar o próprio plugin (e as cópias em `sistema_filara/.claude/skills/` saem), ou continua com as dele, sabendo que vão divergir?
+- O Tiesco também passa a usar o plugin. Depois da migração, as cópias de conteúdo em `sistema_filara/.claude/skills/` saem e o plugin vira a única versão.
