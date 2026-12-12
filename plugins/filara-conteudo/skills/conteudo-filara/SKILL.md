@@ -8,7 +8,7 @@ description: Porta de entrada única do conteúdo de Instagram da Filara e do Ti
 Quem usa é o Tiesco ou alguém do time de mídia, cada um no próprio Claude. Todo mundo segue o mesmo caminho do Tiesco: pede, olha o artefato, escolhe, e o conteúdo sai. O time aprova sozinho, sem passar pelo Tiesco. Fale com a pessoa pelo nome, em português simples. Quem responde por voz recebe as opções em texto corrido, com letra ou número e uma recomendação.
 
 ## Antes de tudo: o conector
-Tudo que precisa de chave passa pelo **conector do sistema Filara** (MCP). As ferramentas usadas aqui são `buscar_no_drive`, `baixar_arquivo`, `pedir_envio`, `salvar_no_drive`, `gerar_voz`, `gerar_clone`, `status_clone`, `postar_instagram`, `insights_instagram`, `preparar_mensagem`, `enviar_mensagem` e `criar_tarefa`.
+Tudo que precisa de chave passa pelo **conector do sistema Filara** (MCP). As ferramentas usadas aqui são `buscar_no_drive`, `baixar_arquivo`, `pedir_envio`, `salvar_no_drive`, `gerar_voz`, `gerar_clone`, `status_clone`, `postar_instagram`, `insights_instagram`, `avisar_gestao_midia` e `criar_tarefa`.
 - Se `buscar_no_drive` não estiver entre as suas ferramentas, **pare aqui**. Diga à pessoa que falta conectar o conector do sistema Filara e mande seguir o passo a passo de instalação (skill `conteudo-comecar`). Nunca use script antigo com chave, nunca peça chave.
 - Nenhuma chave entra no computador nem no chat. Arquivo grande só por link temporário: `node "${CLAUDE_PLUGIN_ROOT}/ferramentas/transferir.mjs" baixar <url> <destino>` ou `enviar <arquivo> <url> <mime>`. Se sair com código 3, o link venceu: peça outro à mesma ferramenta e repita.
 - Pasta de trabalho: `~/Filara Conteudo` (variável `FILARA_CONTEUDO`). Rode os comandos de dentro dela.
@@ -25,7 +25,7 @@ Tudo que precisa de chave passa pelo **conector do sistema Filara** (MCP). As fe
 5. **Produzir**, pelo capítulo do tipo (tabela abaixo).
 6. **Peça no artefato.** Imagem ou vídeo de prévia (540p, nome de arquivo novo a cada versão, pra o celular não mostrar a antiga) na página de Criação, pra conferir. Confira antes você mesmo: texto nunca em cima do rosto, nada cortado, identidade certa.
 7. **Drive e Instagram.** `pedir_envio` + `transferir.mjs enviar` pra cada arquivo final, `salvar_no_drive` (pasta `AAAA-MM-DD <tipo> <assunto>`) e `postar_instagram` com a legenda do capítulo `legenda-e-gancho`. Use `quando` pra programar. O melhor horário sai de `insights_instagram(...).online_por_hora`.
-8. **Avisar e registrar.** `preparar_mensagem` no grupo **Gestão de Mídia** com o link do artefato, o link do post (ou "programado pra dia/hora") e uma linha do que é. Mostre o texto e envie com `enviar_mensagem` depois do "pode mandar". Depois `criar_tarefa` (tipo `gestao`, autonomia `auto`, já concluída) com os links. Por último, tire a peça da Criação e deixe o registro no Planejamento, se houver.
+8. **Avisar e registrar.** Escreva o aviso pro grupo **Gestão de Mídia**: o link do artefato, o link do post (ou "programado pra dia/hora") e uma linha do que é. Mostre o texto e, com o "pode mandar", envie com `avisar_gestao_midia` (o grupo é fixo, só passa o texto). Depois `criar_tarefa` (tipo `gestao`, autonomia `auto`, já concluída) com os links. Por último, tire a peça da Criação e deixe o registro no Planejamento, se houver.
 
 ## Capítulos
 

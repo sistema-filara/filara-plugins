@@ -2,7 +2,7 @@
 
 Para: quem mantém o MCP do sistema Filara (Léo). Desenho completo: `2026-12-12-conteudo-filara-design.md`.
 
-O plugin `filara-conteudo` (0.2.0) deixa de ter chaves no computador de quem usa. Tudo que precisa de chave passa a ser ferramenta do MCP do sistema, que hoje já tem `criar_tarefa`, `preparar_mensagem`, `enviar_mensagem` etc. São 9 ferramentas novas. O plugin chama pelos nomes abaixo.
+O plugin `filara-conteudo` (0.2.0) deixa de ter chaves no computador de quem usa. Tudo que precisa de chave passa a ser ferramenta do MCP do sistema, que hoje já tem `criar_tarefa`, `preparar_mensagem`, `enviar_mensagem` etc. São 10 ferramentas novas (as 9 de conteúdo mais `avisar_gestao_midia`). O plugin chama pelos nomes abaixo.
 
 ## Regras gerais
 
@@ -77,4 +77,13 @@ Usada pela análise semanal e pelo "melhor horário".
 
 ## Já existentes que o plugin usa
 
-`criar_tarefa`, `atualizar_tarefa`, `tarefas` (registrar a peça), `preparar_mensagem` + `enviar_mensagem` (link do artefato no grupo Gestão de Mídia, `120363420375165506@g.us`, depois do "pode mandar" de quem está usando).
+`criar_tarefa`, `atualizar_tarefa`, `tarefas` (registrar a peça), `avisar_gestao_midia` (ver abaixo).
+
+
+## Acréscimos da implementação (12/12/2026)
+
+- **`avisar_gestao_midia(texto)`**: manda o texto pela Amélia no grupo Gestão de Mídia (`120363420375165506@g.us`, fixo no servidor). Existe porque `enviar_mensagem` só libera Léo e Hugo. Limite de 20 avisos por pessoa por dia. O plugin mostra o texto e só chama depois do "pode mandar".
+- **Erro `externo`**: além de `limite_externo` e `invalido`, qualquer falha de ElevenLabs, HeyGen ou Graph que não seja limite nem dado errado volta como `externo` com a mensagem do serviço.
+- **`insights_instagram`**: `seguidores.inicio` volta `null` (a Graph não dá o número do começo do período, só o atual em `fim`). `online_por_hora` vem já em horário de Brasília e pode ser `null` quando a conta não tem o dado. Novo `engajamento_por_hora`: média de interações dos posts do período pela hora em que saíram.
+- **Quem tem acesso**: as ferramentas de conteúdo aparecem só pra quem está em `CONTEUDO_PESSOAS` no servidor.
+- **Post programado**: `postar_instagram` com `quando` mais de 5 minutos à frente grava em `sf_posts_agendados` e o servidor publica (confere a cada minuto). Se passar 2 horas do horário sem conseguir, não publica e avisa no Gestão de Mídia.

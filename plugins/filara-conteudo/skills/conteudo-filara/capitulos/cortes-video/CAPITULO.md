@@ -59,7 +59,7 @@ Página com os quadros reais, pelo menos 2 execuções por ideia, publicada como
 - Ajuste fino (respiro, B-roll, texto animado): abrir no `painel-video`.
 
 ## 5. Entregar
-Com o ok de quem está usando (ou quando o pedido já inclui entregar): Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `preparar_mensagem`/`enviar_mensagem`).
+Com o ok de quem está usando (ou quando o pedido já inclui entregar): Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `avisar_gestao_midia`).
 - Mandar o arquivo no chat pra download.
 - Publicar no Instagram é outro passo e precisa de aprovação do vídeo pronto.
 

@@ -41,7 +41,7 @@ b.bt{background:var(--soft);border:1px solid var(--line);border-radius:6px;paddi
 <body>
 <header><div class="w">
 <h1>Como começar a fazer conteúdo da Filara no seu Claude</h1>
-<p>Uma vez por computador, uns 20 minutos. Depois disso é só pedir: "preciso de um conteúdo sobre…". Você não precisa de nenhuma senha de serviço nem de chave: tudo passa pelo seu login do sistema Filara.</p>
+<p>Uma vez por computador, uns 20 minutos. Depois disso é só pedir: "preciso de um conteúdo sobre…". Você não precisa de nenhuma senha de serviço nem de chave: tudo passa pelo conector do sistema Filara, com um código pessoal que o Tiesco te passa.</p>
 <nav class="nav"><a href="#p1">1. App</a><a href="#p2">2. Conector</a><a href="#p3">3. Claude Code</a><a href="#p4">4. Plugin</a><a href="#p5">5. Conferir</a><a href="#p6">6. Primeiro conteúdo</a><a href="#atualizar">Atualizar</a></nav>
 </div></header>
 <div class="aviso"><div class="w">Vale a partir da versão 0.2 do plugin. O Tiesco avisa no grupo Gestão de Mídia quando ela sair.</div></div>
@@ -62,12 +62,14 @@ b.bt{background:var(--soft);border:1px solid var(--line);border-radius:6px;paddi
 <ol class="sub">
 <li>No app, clique no seu nome (canto de baixo à esquerda) e depois em <b class="bt">Configurações</b>.</li>
 <li>Abra <b class="bt">Conectores</b>.</li>
-<li>Procure <b>Filara MCP</b> na lista e clique em <b class="bt">Conectar</b>.</li>
-<li>Vai abrir a tela de login do sistema Filara. Entre com <b>o seu e-mail e a sua senha do sistema</b> e autorize.</li>
+<li>Clique em <b class="bt">Adicionar conector personalizado</b>.</li>
+<li>Nome: <b>Filara MCP</b>. Endereço: o link que o Tiesco te mandou (termina em <b>/mcp</b>).</li>
+<li>Em cabeçalho (ou autenticação), coloque <b>Authorization</b> com o valor <b>Bearer</b> seguido do <b>seu código pessoal</b>, que o Tiesco te passa no privado. Esse código é só seu: não mande em grupo nem pra outra pessoa.</li>
+<li>Salve e clique em <b class="bt">Conectar</b>.</li>
 </ol>
 <div class="tela"><div class="barra">Configurações › Conectores</div><div class="corpo">Filara MCP &nbsp;·&nbsp; <span class="ok">Conectado</span></div></div>
 <p class="ok">Pronto quando: aparece "Conectado" ao lado de Filara MCP.</p>
-<div class="dica">Não achou "Filara MCP" na lista? Avise o Tiesco no grupo Gestão de Mídia: ele adiciona o conector pra sua conta.</div>
+<div class="dica">Ainda não tem o link ou o código? Peça ao Tiesco. Se aparecer "Não autorizado", o código foi copiado errado (confira se tem a palavra Bearer e um espaço antes).</div>
 </div></div></section>
 
 <section id="p3"><div class="w passo"><div class="num">3</div><div>

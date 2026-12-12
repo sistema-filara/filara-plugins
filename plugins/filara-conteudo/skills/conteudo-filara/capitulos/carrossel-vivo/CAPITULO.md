@@ -26,7 +26,7 @@ Use `assets/carrossel-template.html` como ponto de partida (motor pronto: linha 
 - Matéria-prima: os momentos marcados pela skill `cortes-video`. A frase forte vira a capa.
 - Fotos são quadros reais do episódio (conferir quem fala e se ninguém está de olho fechado) na identidade Filara; fala citada leva nome e função de quem disse.
 - O que for acréscimo seu, e não foi dito no episódio, é avisado.
-- Entrega: Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `preparar_mensagem`/`enviar_mensagem`). Carrossel: PNGs de 1080×1350, 2 a 10 na ordem, `tipo: "carrossel"`. Texto dos slides e legenda pelo capítulo `legenda-e-gancho`.
+- Entrega: Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `avisar_gestao_midia`). Carrossel: PNGs de 1080×1350, 2 a 10 na ordem, `tipo: "carrossel"`. Texto dos slides e legenda pelo capítulo `legenda-e-gancho`.
 
 ## Níveis (para calibrar esforço e o que pedir)
 
