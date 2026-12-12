@@ -10,13 +10,15 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+// Sem chave (plugin 0.2): --pedidos lista o que pedir à ferramenta gerar_voz do conector do sistema Filara;
+// cada mp3 baixado vai pra <saida>-frases/NN.mp3 e a montagem usa esses arquivos em vez de chamar o ElevenLabs.
 import { lerEnv } from '../config.mjs';
 const env = lerEnv();
-for (const k of ['ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID']) if (!env[k]) { console.error('Falta', k, 'no .env'); process.exit(1); }
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); if (i < 0) return d; const v = Number(args[i + 1]); args.splice(i, 2); return v; };
 const P_PONTO = opt('--ponto', 0.45), P_PARAG = opt('--paragrafo', 0.7), P_VIRG = opt('--virgula', 0.45), ALVO = opt('--alvo', 0);
+const PEDIDOS = args.includes('--pedidos'); if (PEDIDOS) args.splice(args.indexOf('--pedidos'), 1);
 const REMONTAR = args.includes('--remontar'); if (REMONTAR) args.splice(args.indexOf('--remontar'), 1);
 // --antes "texto": contexto do que vem antes (pra regravar só um trecho mantendo a entonação).
 const iAntes = args.indexOf('--antes'); const CONTEXTO_ANTES = iAntes >= 0 ? args.splice(iAntes, 2)[1] : '';
@@ -40,7 +42,18 @@ const num = (v, d) => (v === undefined || v === '' || isNaN(Number(v)) ? d : Num
 const settings = { stability: opt('--estabilidade', num(env.ELEVENLABS_STABILITY, 0.4)), similarity_boost: num(env.ELEVENLABS_SIMILARITY, 0.85), style: opt('--estilo', num(env.ELEVENLABS_STYLE, 0.3)), use_speaker_boost: true, speed: num(env.ELEVENLABS_SPEED, 1) };
 const settingsGancho = { ...settings, stability: opt('--gancho-estabilidade', settings.stability), style: opt('--gancho-estilo', settings.style) };
 
+function decodificar(arquivo) {
+  const dec = spawnSync('ffmpeg', ['-v', 'error', '-i', arquivo, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  if (dec.status !== 0) throw new Error('ffmpeg não decodificou ' + arquivo);
+  return new Float32Array(dec.stdout.buffer.slice(dec.stdout.byteOffset, dec.stdout.byteOffset + dec.stdout.length));
+}
+
 async function tts(texto, antes, depois, gancho = false) {
+  if (!env.ELEVENLABS_API_KEY || !env.ELEVENLABS_VOICE_ID) {
+    console.error('Falta o áudio deste trecho. Rode com --pedidos, peça cada trecho à ferramenta gerar_voz do conector do sistema Filara,');
+    console.error('baixe cada um no "arquivo" indicado (transferir.mjs baixar) e rode este comando de novo.');
+    process.exit(1);
+  }
   const body = { text: texto, model_id: env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2', language_code: 'pt', voice_settings: gancho ? settingsGancho : settings };
   if (antes) body.previous_text = antes;
   if (depois) body.next_text = depois;
@@ -50,10 +63,7 @@ async function tts(texto, antes, depois, gancho = false) {
   if (!r.ok) throw new Error('ElevenLabs recusou: ' + r.status + ' ' + (await r.text()).slice(0, 200).replace(env.ELEVENLABS_API_KEY, '***'));
   const tmp = out + '.tmp.mp3';
   fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()));
-  const dec = spawnSync('ffmpeg', ['-v', 'error', '-i', tmp, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
-  fs.unlinkSync(tmp);
-  if (dec.status !== 0) throw new Error('ffmpeg não decodificou');
-  return new Float32Array(dec.stdout.buffer.slice(dec.stdout.byteOffset, dec.stdout.byteOffset + dec.stdout.length));
+  try { return decodificar(tmp); } finally { fs.unlinkSync(tmp); }
 }
 
 // Dentro da frase: pausa de vírgula/respiro maior que P_VIRG vira P_VIRG (respiro mais baixo). Tira o silêncio das pontas.
@@ -84,6 +94,12 @@ function limpar(s) {
 
 // Cada frase fica guardada em <saida>-frases/; com --remontar só reajusta as pausas, sem gerar de novo.
 const pasta = out.replace(/\.mp3$/i, '') + '-frases';
+const nome = (i) => String(i).padStart(2, '0');
+const contexto = (i) => (i === 0 ? CONTEXTO_ANTES : '') || frases.slice(Math.max(0, i - 2), i).map((f) => f.texto).join(' ');
+if (PEDIDOS) {
+  console.log(JSON.stringify(frases.map((f, i) => ({ arquivo: path.join(pasta, `${nome(i)}.mp3`), texto: f.texto, antes: contexto(i), depois: frases[i + 1]?.texto || '', gancho: i === 0 })), null, 2));
+  process.exit(0);
+}
 fs.mkdirSync(pasta, { recursive: true });
 const falas = [];
 for (let i = 0; i < frases.length; i++) {
@@ -91,8 +107,8 @@ for (let i = 0; i < frases.length; i++) {
   if (REMONTAR && fs.existsSync(fA) && fs.readFileSync(fT, 'utf8') === frases[i].texto) {
     const b = fs.readFileSync(fA); falas.push(new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)));
   } else {
-    const antes = (i === 0 ? CONTEXTO_ANTES : '') || frases.slice(Math.max(0, i - 2), i).map((f) => f.texto).join(' ');
-    const a = limpar(await tts(frases[i].texto, antes, frases[i + 1]?.texto || '', i === 0));
+    const mp3 = path.join(pasta, `${nome(i)}.mp3`);
+    const a = limpar(fs.existsSync(mp3) ? decodificar(mp3) : await tts(frases[i].texto, contexto(i), frases[i + 1]?.texto || '', i === 0));
     fs.writeFileSync(fA, Buffer.from(a.buffer, a.byteOffset, a.byteLength)); fs.writeFileSync(fT, frases[i].texto);
     falas.push(a);
   }

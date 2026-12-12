@@ -40,10 +40,12 @@ Move um arquivo enviado (`pedir_envio`) pra uma pasta dentro de "7. Conteúdo In
 { "id": "env_91x", "pasta": "2026-12-12 Reels Correios" } → { "link": "https://drive.google.com/…" }
 ```
 
-### `gerar_voz(texto)`
-Gera a voz clonada do Tiesco com a configuração aprovada, que fica fixa no servidor: voz clone v2, `eleven_multilingual_v2`, stability 0.40, similarity 0.85, style 0.30, speaker boost ligado, speed 1.0, `mp3_44100_128`.
+### `gerar_voz(texto, antes?, depois?, gancho?, estabilidade?, estilo?)`
+Gera a voz clonada do Tiesco com a configuração aprovada, que fica fixa no servidor: voz clone v2, `eleven_multilingual_v2`, `language_code: "pt"`, stability 0.40, similarity 0.85, style 0.30, speaker boost ligado, speed 1.0, `mp3_44100_128`.
+- O plugin chama **uma vez por parágrafo** e monta a narração no PC (pausas medidas, tempo exato). `antes` e `depois` vão como `previous_text` e `next_text`, pra entonação continuar igual.
+- `estabilidade` e `estilo` são opcionais (0 a 1). Só são usados quando a pessoa pede voz "menos monótona". `gancho: true` marca o 1º parágrafo (o plugin pode mandar valores diferentes nele).
 ```json
-{ "texto": "…" } → { "id": "voz_2k1", "url": "https://…", "expira_em": "…", "duracao_s": 31.4 }
+{ "texto": "…", "antes": "…", "depois": "…", "gancho": true } → { "id": "voz_2k1", "url": "https://…", "expira_em": "…", "duracao_s": 7.4 }
 ```
 
 ### `gerar_clone(audio_id, look)` e `status_clone(job_id)`
@@ -55,8 +57,9 @@ Gera o vídeo do clone no HeyGen com a conta da Filara. `audio_id` vem de `gerar
                     → { "estado": "erro", "erro": "texto" }
 ```
 
-### `postar_instagram(conta, tipo, arquivos, legenda?, capa_id?, quando?)`
-Posta ou programa pela Graph API, com os tokens de `sf_instagram_contas`. `conta`: `"tiescoscherer"` ou `"filaraoficial"`. `tipo`: `"reels" | "carrossel" | "imagem" | "story"`. `arquivos`: ids de `pedir_envio` (carrossel: 2 a 10, na ordem). `quando` no futuro = programar.
+### `postar_instagram(conta, tipo, arquivos, legenda?, capa_id?, quando?, colaboradores?, teste?, hub_id?)`
+Posta ou programa pela Graph API, com os tokens de `sf_instagram_contas`. `conta`: `"tiescoscherer"` ou `"filaraoficial"`. `tipo`: `"reels" | "carrossel" | "imagem" | "story"`. `arquivos`: ids de `pedir_envio` (carrossel: 2 a 10, na ordem). `quando` no futuro = programar. Quem segura e publica na hora é o servidor, porque o container da Graph API expira e o PC de quem programou pode estar desligado.
+Opcionais que o `postar-reels.mjs` de hoje já usa e não podem se perder: `colaboradores` (até 3 @), `teste: true` (Reels de teste, `trial_params` MANUAL), `hub_id` (marca `sf_posts_planejamento.status_producao = "publicado"`). Antes de publicar, recuse legenda igual à de um dos 10 posts recentes (`{ "erro": "invalido", "mensagem": "parece repetido" }`).
 ```json
 { "conta": "filaraoficial", "tipo": "reels", "arquivos": ["env_91x"], "legenda": "…", "quando": "2026-12-15T12:00:00-03:00" }
 → { "estado": "programado", "agendamento_id": "ag_5" }

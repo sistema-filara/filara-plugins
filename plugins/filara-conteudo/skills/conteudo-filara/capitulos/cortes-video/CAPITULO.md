@@ -59,15 +59,14 @@ Página com os quadros reais, pelo menos 2 execuções por ideia, publicada como
 - Ajuste fino (respiro, B-roll, texto animado): abrir no `painel-video`.
 
 ## 5. Entregar
-Com o ok dele (ou quando o pedido já inclui entregar): `node "${CLAUDE_PLUGIN_ROOT}/ferramentas/entregar.mjs" entrega.json` simula; com `--executar` sobe no Drive, manda no Gestão de Mídia e registra no Hub. Formato no topo do script.
-- Conferir a chegada em `sf_mensagens_grupo`. Se faltar, avisar antes de reenviar.
+Com o ok de quem está usando (ou quando o pedido já inclui entregar): Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `preparar_mensagem`/`enviar_mensagem`).
 - Mandar o arquivo no chat pra download.
 - Publicar no Instagram é outro passo e precisa de aprovação do vídeo pronto.
 
 ## Ligações
 - Episódio novo do Filara Cast (roteiro pela `filara-cast-roteiro`) termina aqui: momentos e cortes.
 - A frase forte de um corte vira capa de carrossel (`carrossel-vivo`).
-- A `analise-instagram-semanal` compara o desempenho por origem: corte, corte engraçado, clone, carrossel.
+- O capítulo `analise-instagram` compara o desempenho por origem: corte, corte engraçado, clone, carrossel.
 
 ## Erros que já aconteceram
 - Rosto cortado pelo título no fechado: o vídeo começa em y 328, abaixo do título.

@@ -31,7 +31,7 @@ Chega uma linha "PEDIDO [id] …" no Monitor. Ler o contexto (tempo e item selec
 
 ### Pedido de B-roll ("B-ROLL (item <itemId>)")
 O painel já criou um bloco "gerando" na faixa B-roll. Gerar a mídia e preencher esse bloco:
-1. Vídeo: ferramenta `text_to_video` da HeyGen (5 a 30 s; para 16 a 30 s dizer a duração). Imagem: `create_image`. Vertical quando o projeto é 9:16.
+1. Vídeo: ferramenta `text_to_video` da HeyGen (5 a 30 s; para 16 a 30 s dizer a duração). Imagem: `create_image`. Vertical quando o projeto é 9:16. Isso usa o conector HeyGen da própria pessoa. Se ela não tiver, diga que o B-roll gerado precisa dele e siga sem.
 2. Baixar o arquivo (curl) para uma pasta temporária e rodar `node "${CLAUDE_PLUGIN_ROOT}/ferramentas/painel-video/painel.mjs" broll-pronto <itemId> <arquivo>`.
 3. `pedidos feito <id>`. Se a geração falhar, avisar e deixar o bloco pendente (não apagar).
 

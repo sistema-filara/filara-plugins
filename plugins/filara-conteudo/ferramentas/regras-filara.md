@@ -3,7 +3,7 @@
 Valem para todas as skills e POPs. Quando um texto antigo discordar do último uso real (última proposta, mensagem ou contrato enviado), vale o último uso, e o texto antigo é corrigido.
 
 ## O sistema é a fonte do processo
-- Antes de executar um processo, ler a versão publicada no sistema: `node .claude/skills/_comum/ler-processo.mjs "<nome>"`.
+- Antes de executar um processo, ler a versão publicada no sistema. Isso só existe no computador do Tiesco (`node .claude/skills/_comum/ler-processo.mjs "<nome>"`). No plugin, vale a skill.
 - Se o publicado no sistema discordar da skill (ordem, quem faz, prazo, aprovação), vale o sistema. Avisar a diferença.
 - Sem versão publicada no sistema, vale a skill. Rascunho nunca vale.
 - Nunca sobrescrever processo ou POP editado pela equipe.

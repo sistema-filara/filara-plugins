@@ -15,4 +15,4 @@ Trabalhe numa pasta `~/Filara Conteudo/projetos/<data>-story-blog/`. Copie pra e
 4. `ffmpeg -i top.png -vf crop=1080:190:0:0 header.png`
 5. Calcule `Y1` e `Y2` (onde a rolagem para): px do vídeo = (posição CSS da imagem + metade da altura − 384) × 2,5. Rode `Y1=... Y2=... bash render.sh` (no Git Bash). Sai `story.mp4`.
 6. Confira 3 quadros (início, meio e fim) antes de mostrar: texto nunca em cima de rosto, frase legível.
-7. Mostre o vídeo pra aprovação. Com o ok, entregue com `node "${CLAUDE_PLUGIN_ROOT}/ferramentas/entregar.mjs" entrega.json` (simula) e depois com `--executar`: Drive, grupo Gestão de Mídia e Hub como story da `filaraoficial` (`"hub": { "titulo": "...", "formato": "story", "conta": "filaraoficial" }`).
+7. Mostre o vídeo pra aprovação. Com o ok, entregue como story da `filaraoficial`: Drive, post e aviso no grupo Gestão de Mídia: etapas 7 e 8 do SKILL.md (`pedir_envio` + `transferir.mjs enviar`, `salvar_no_drive`, `postar_instagram`, `preparar_mensagem`/`enviar_mensagem`). No post, `tipo: "story"`.
